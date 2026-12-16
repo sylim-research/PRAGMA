@@ -130,7 +130,7 @@ export function ClassResponsePanel() {
     queryFn: () => fetchMissionClassRows(missionId),
   });
 
-  // 손들기(2026-11-25): 실제 응답 화면에서만 불러온다. 데모 학급에는 손들기 기록이 없다.
+  // 토론 제안(옛 손들기, 2026-11-25): 실제 응답 화면에서만 불러온다. 데모 학급에는 기록이 없다.
   const handRaisesQuery = useQuery({
     queryKey: ["class-hand-raises", courseId, missionId],
     enabled: Boolean(missionId) && !demo,

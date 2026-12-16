@@ -1,4 +1,4 @@
-// 학습자 「손들기」(2026-11-25 연구자 승인 UI 브리프).
+// 학습자 「토론 제안」(옛 「손들기」, 2026-11-25 연구자 승인 UI 브리프 · 2026-12-17 명칭 변경).
 //
 // MJT 해설이나 실시간 AI 피드백을 본 뒤, 수업에서 같이 토론하고 싶은 점을 이유와 함께 남긴다.
 // - 이유는 10자 이상 필수: 이유 없는 표시는 교수자도 해석할 수 없고, 학습자도 토론 시간에 기억하지 못한다.
@@ -36,7 +36,7 @@ export async function submitHandRaise(input: HandRaiseInput): Promise<HandRaiseR
   if (issue) return { ok: false, message: issue };
   const { data: sessionData } = await supabase.auth.getSession();
   const authUserId = sessionData.session?.user?.id;
-  if (!authUserId) return { ok: false, message: "로그인한 뒤에 손들 수 있어요." };
+  if (!authUserId) return { ok: false, message: "로그인한 뒤에 토론 제안을 남길 수 있어요." };
   const { data: profile } = await supabase.from("profiles").select("id").eq("user_id", authUserId).maybeSingle();
   const { error } = await supabase.from("learner_hand_raises").insert({
     auth_user_id: authUserId,

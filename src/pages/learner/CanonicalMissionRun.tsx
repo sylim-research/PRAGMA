@@ -174,7 +174,7 @@ function DemoFillButton({ label }: { label: string }) {
 }
 /** 교수자 감수 화면(CanonicalReviewStage)에서 학습자 화면을 그릴 때 true. 학습자 화면에는 영향이 없다. */
 const ReviewHostContext = createContext(false);
-/** 손들기에 필요한 수행 정보. null이면 손들기를 그리지 않는다(미리보기·감수 화면). */
+/** 토론 제안에 필요한 수행 정보. null이면 토론 제안을 그리지 않는다(미리보기·감수 화면). */
 const HandRaiseContext = createContext<{ missionId: string; attemptId: string; courseId: string | null; demo: boolean } | null>(null);
 
 type QuestResponse = Record<string, unknown>;
@@ -1648,7 +1648,7 @@ export function evaluationFromRuntimeFeedback(
 }
 
 /**
- * 판단 문항의 손들기(2026-11-25 승인 UI 브리프). 해설을 본 뒤에만 보인다.
+ * 판단 문항의 토론 제안(옛 손들기, 2026-11-25 승인 UI 브리프). 해설을 본 뒤에만 보인다.
  * 실제 수행·시연에서만 그린다 — 미리보기·감수 화면에서는 저장할 수행이 없으므로 숨긴다.
  */
 function MjtHandRaise({ quest }: { quest: MissionQuest }) {
@@ -2150,7 +2150,7 @@ export function DctFeedbackView({ quest, response, onDone, onRevisionStateChange
 
             {(localPilot || !feedbackUnavailable) && <p className="border-t border-[#EEEAE1] px-4 py-2 text-[11.5px] leading-5 text-[#6D7788]">{localPilot ? "이번 로컬 체험에서는 AI 피드백을 실행하지 않습니다. 위 내용은 미리 작성한 확인 기준이며, 내 답안을 평가한 결과가 아닙니다." : demo ? demoContent?.feedbackNote ?? "이 시연의 피드백 기록을 찾을 수 없습니다." : "AI 피드백입니다. 상황에 따라 다른 판단도 가능합니다."}</p>}
           </section>}
-          {/* 손들기: 피드백을 본 뒤에만. 회차마다 따로 남긴다. */}
+          {/* 토론 제안: 피드백을 본 뒤에만. 회차마다 따로 남긴다. */}
           {(!revisionOpen || recheckRequested) && !localPilot && !feedbackUnavailable && <DctHandRaise round={recheckRequested ? 2 : 1} />}
 
           {/* 단계가 바뀌면 접힌 상태로 다시 그려 단계별 펼침을 따로 센다. */}
@@ -3108,7 +3108,7 @@ export function CanonicalMissionRunner({ mission, runtime, isDevPreview, demoMod
     : getOrCreateMissionAttemptId(attemptStorageKey));
   // 모델 하우스: 대표 미션 시연에서만 준비된 예시 답안·피드백을 쓴다.
   const demoContent = demoMode ? representativeDemoContent(runtime?.scenario_id) : null;
-  // 손들기: 실제 수행과 시연에서만. 미리보기(DEV)·로컬 체험에서는 저장할 수행이 없다.
+  // 토론 제안: 실제 수행과 시연에서만. 미리보기(DEV)·로컬 체험에서는 저장할 수행이 없다.
   const handRaiseContext = useMemo(() => runtime && !localPilot && !isDevPreview
     ? { missionId: runtime.scenario_id, attemptId, courseId: courseContext?.courseId ?? null, demo: demoMode }
     : null, [attemptId, courseContext?.courseId, demoMode, isDevPreview, localPilot, runtime]);
