@@ -9,7 +9,7 @@
 
 <h3 align="center">같은 뜻도, 상황과 관계에 따라 다르게 표현합니다.</h3>
 
-<p align="center">원문의 뜻을 지키며 상황·관계에 맞는 표현을 고르는 한·중 통번역 학습 웹앱입니다.</p>
+<p align="center">원문의 내용과 의도를 충실하게 전달하면서 상황·관계에 맞는 표현을 고르는 한·중 통번역 학습 웹앱입니다.</p>
 
 <br>
 
@@ -128,10 +128,10 @@
 
 <br>
 
-### 8. 학위논문과 구현의 대응
+### 8. 연구 설계와 구현의 대응
 
 <table>
-  <thead><tr><th width="88" align="left">논문</th><th width="314" align="left">내용</th><th width="414" align="left">설계 문서·구현 위치</th></tr></thead>
+  <thead><tr><th width="88" align="left" nowrap>학위논문 절</th><th width="314" align="left">내용</th><th width="414" align="left">설계 문서·구현 위치</th></tr></thead>
   <tbody>
     <tr><td nowrap>3.3</td><td nowrap>목표화행과 적절성 판단 기준</td><td nowrap><a href="docs/contracts/PRAGMA_생성계약_정본.md"><code>생성계약 정본</code></a> · <a href="src/lib/pragma/enums.ts"><code>enums.ts</code></a></td></tr>
     <tr><td nowrap>3.4</td><td nowrap>통번역 학습 워크플로우 설계</td><td nowrap><a href="docs/product/PRAGMA_학습자구조_정본.md"><code>학습자구조 정본</code></a> · <a href="src/lib/mission/canonicalMissionRuntime.ts"><code>canonicalMissionRuntime.ts</code></a></td></tr>
@@ -150,7 +150,7 @@
   </tbody>
 </table>
 
-> <small>학위논문 제3~5장과 부록을 절 단위로 설계 문서와 실제 코드에 대응시켰습니다.</small>
+> <small>박사학위 연구의 주요 설계 요소를 설계 문서 및 실제 코드에 대응시켰습니다.</small>
 
 <br>
 
@@ -195,4 +195,4 @@
 <br>
 <br>
 
-<p align="center"><b>박사학위논문 「AI 기반 한·중 통번역 학습 웹앱 개발 연구」의 설계·개발 결과물입니다.</b><br><img src="docs/brand/rule.svg" width="100%" height="3" alt=""><br><sub>© 2026 Soyoung Lim · 한국외국어대학교</sub></p>
+<p align="center"><b>PRAGMA는 박사학위논문 「AI 기반 한·중 통번역 학습 웹앱 개발 연구」의 연구 과정에서 설계·개발되었습니다.</b><br><img src="docs/brand/rule.svg" width="100%" height="3" alt=""><br><sub>© 2026 Soyoung Lim · 한국외국어대학교</sub></p>

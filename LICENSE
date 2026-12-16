@@ -1,9 +1,9 @@
 Copyright (c) 2026 Soyoung Lim. All rights reserved.
 
-This repository is published as the design and development artifact of the
-doctoral dissertation "AI 기반 한·중 통번역 학습 워크플로우 개발 연구"
-(A Developmental Study of an AI-based Korean-Chinese Translation and
-Interpreting Learning Workflow).
+This repository contains PRAGMA, an AI-based Korean-Chinese translation and
+interpreting learning web application, designed and developed in the course of
+the doctoral research "AI 기반 한·중 통번역 학습 웹앱 개발 연구" at Hankuk
+University of Foreign Studies.
 
 The source code and content are made publicly viewable for the purposes of
 academic review, examination, and verification only. No permission is
