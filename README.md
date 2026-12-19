@@ -58,6 +58,8 @@
 <p align="center"><img src="docs/figures/fig2-workflow-model-roles-1125.png" alt="콘텐츠 제작·학습 워크플로우와 AI 모델 배정: 생성은 Gemini 3.1 Pro, 심사와 실시간 피드백은 GPT-6 Astra, 최종 승인은 교수자" width="100%"></p>
 
 > <small>생성은 Gemini 3.1 Pro, 심사와 실시간 피드백은 GPT-6 Astra, 최종 승인은 교수자가 맡습니다.</small>
+>
+> <small>2026년 9~10월에는 학습 콘텐츠 생성에 Claude Fable 5.1, 검토에 GPT-4.1, 중국어 어감 점검에 DeepSeek를 사용했습니다.</small>
 
 <br>
 
