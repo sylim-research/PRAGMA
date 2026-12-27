@@ -41,6 +41,11 @@ describe("representative mission model house", () => {
     expect(snap.mpj_items[1].target).toContain("想把写推荐信这件事交给您");
     expect(JSON.stringify(snap)).not.toContain("交给您写");
     expect(snap.mpj_items[4].situation_ko).toContain("여자 선배");
+    // 2026-12-27: reference expression 2 no longer asks the neighbor to move the parcel into their home,
+    // which the source does not say. The approved snapshot and the recorded attempt stay unchanged.
+    corrected.mission_content.production_task.reference_alternatives[1] = snap.production_task.reference_alternatives[1];
+    expect(snap.production_task.reference_alternatives[1].text).toContain("想麻烦您帮我保管到那时候");
+    expect(JSON.stringify(snap)).not.toContain("拿到您家");
     expect(REPRESENTATIVE_MISSION_SNAPSHOT).toEqual(corrected);
     const task = REPRESENTATIVE_MISSION_SNAPSHOT.mission_content.production_task;
     expect(task.vocabulary_hints.map((hint) => hint.target)).toEqual(["快递", "保管"]);
