@@ -1,5 +1,5 @@
 // 대표 교과목 2주차 첫 슬롯의 승인본(2026-10-02 연구자 직접 승인, 택배 보관 장면). 공개 데모는 DB·AI 호출 없이 snapshot을 읽는다.
-// DCT 피드백은 같은 승인본으로 남긴 2026-10-04 attempt fe5051ac-7819-4d36-88d5-b3b7b629264d의 실제 기록이다.
+// DCT 피드백은 같은 미션으로 남긴 2026-12-07 시험 수행의 실제 기록이다(출처는 representativeDemoFeedback.ts).
 // 이전 승인본(95209155, 택배 대리 수령 장면)과 그 2026-09-28 기록은 역사 기록으로 보존하며 이 데모에 쓰지 않는다.
 
 import { normalizeLearnerMission } from "@/lib/pragma/missionV6";

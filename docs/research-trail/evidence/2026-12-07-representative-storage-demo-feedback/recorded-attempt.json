@@ -1,0 +1,93 @@
+{
+  "note": "2026-12-07 00:51–00:52 KST 연구자가 학습자 계정으로 운영 수업 경로(「AI 한중 화용 통번역」 2주차 첫 슬롯)에서 2026-10-04 수행과 같은 MJT 응답·초안·수정안을 다시 입력한 시험 수행. feedback은 서버 응답 본문 그대로이며 개인 식별자는 없다. 같은 날 00:32–00:33에도 같은 입력으로 한 번 수행했고, 초안은 두 번 더 반복 호출했다. 초안의 판정은 네 번 모두 같았다. 이 회차를 쓰는 이유는 화면 캡처를 남긴 회차이기 때문이다. 독립 학습자 자료가 아니다.",
+  "extracted_at": "2026-12-27",
+  "mission_log_id": "8d3c8d67-24fe-4616-80e5-b5c7cd9c7a47",
+  "scenario_id": "24fb6841-6868-4e14-8e54-4e946466dc8e",
+  "first_response": "您好，这个周末我不在家，送到门口的快递就麻烦您帮我保管一下了，我周日晚上回来拿。谢谢您。",
+  "revised_response": "您好，这个周末我不在家，快递已经送到门口了。我周日晚上回来，在那之前能麻烦您帮我暂时保管一下吗？给您添麻烦了，非常感谢！",
+  "feedback_rounds": [
+    {
+      "round": 1,
+      "answer": "您好，这个周末我不在家，送到门口的快递就麻烦您帮我保管一下了，我周日晚上回来拿。谢谢您。",
+      "received_at": "2026-12-06T15:51:29.885Z",
+      "feedback": {
+        "verdicts": {
+          "semantic_fidelity": "preserved",
+          "grammatical_accuracy": "clean",
+          "pragmatic_appropriateness": {
+            "feature_code": "request_mitigation_optionality",
+            "band_code": "too_direct",
+            "scale_code": "somewhat_inappropriate"
+          }
+        },
+        "blocks": {
+          "meaning_ko": "택배 도착, 일요일 저녁 귀가, 그때까지의 보관 요청과 감사라는 핵심 내용은 유지되었습니다.",
+          "grammar": [],
+          "feature_ko": "“就麻烦您帮我保管一下了”는 인사만 나누는 이웃에게 처음 보관을 부탁하면서 이미 수락을 전제한 듯 들릴 수 있습니다. 상대 사정에 따라 부탁을 받아들이지 않아도 된다는 여지를 넣어 보세요.",
+          "alternatives": [],
+          "discourse_ko": "부재 상황에서 보관 요청, 귀가 시점과 감사로 이어지는 메신저 메시지의 흐름은 자연스럽습니다.",
+          "offfocus_warnings": [],
+          "hint": {
+            "reference_id": "H3",
+            "reference_note_ko": "상대가 부탁을 받아들일 여건인지 묻는 기능을 보여 주며, 교수에게 추천서를 부탁하는 장면이라는 점은 이번 이웃 간 보관 요청과 다릅니다.",
+            "pattern_ko": "상대의 편의를 조건으로 두는 절은 부탁의 내용을 유지하면서 수락 여부가 아직 정해지지 않았음을 드러내는 자원입니다."
+          }
+        },
+        "uncertainty_flags": [],
+        "quality": {
+          "concreteness": {
+            "retried": false,
+            "issues": []
+          }
+        },
+        "rubric_version": "request_mitigation_optionality@1.1",
+        "verdict_scheme": "verdict_v2_scale4_20261125",
+        "provenance": {
+          "model": "gpt-6-astra",
+          "prompt_version": "feedback_v1_minidiscourse_v8_scale4_hint",
+          "content_release_id": "pragma_scene_grounding_candidate_20260910_03",
+          "generated_at": "2026-12-06T15:51:29.824Z"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "answer": "您好，这个周末我不在家，快递已经送到门口了。我周日晚上回来，在那之前能麻烦您帮我暂时保管一下吗？给您添麻烦了，非常感谢！",
+      "received_at": "2026-12-06T15:52:23.591Z",
+      "feedback": {
+        "verdicts": {
+          "semantic_fidelity": "preserved",
+          "grammatical_accuracy": "clean",
+          "pragmatic_appropriateness": {
+            "feature_code": "request_mitigation_optionality",
+            "band_code": "within_band",
+            "scale_code": "very_appropriate"
+          }
+        },
+        "blocks": {
+          "meaning_ko": "원문의 핵심 사실과 보관 요청, 부담에 대한 인정과 감사가 유지되었습니다.",
+          "grammar": [],
+          "feature_ko": "'能麻烦您帮我暂时保管一下吗？'는 가능 여부를 물어 선택권을 남기므로, 인사만 나누던 이웃에게 처음 하는 부탁으로 부담에 맞게 들릴 수 있습니다.",
+          "alternatives": [],
+          "discourse_ko": "상황 설명에서 귀가 시점과 보관 요청, 감사로 이어지는 흐름이 메신저 메시지로 자연스럽습니다.",
+          "offfocus_warnings": []
+        },
+        "uncertainty_flags": [],
+        "quality": {
+          "concreteness": {
+            "retried": false,
+            "issues": []
+          }
+        },
+        "rubric_version": "request_mitigation_optionality@1.1",
+        "verdict_scheme": "verdict_v2_scale4_20261125",
+        "provenance": {
+          "model": "gpt-6-astra",
+          "prompt_version": "feedback_v1_minidiscourse_v8_scale4_hint",
+          "content_release_id": "pragma_scene_grounding_candidate_20260910_03",
+          "generated_at": "2026-12-06T15:52:23.544Z"
+        }
+      }
+    }
+  ]
+}
