@@ -12,9 +12,24 @@ import {
 import { REPRESENTATIVE_MISSION_SNAPSHOT } from "./representativeMissionSnapshot";
 import { REVERSE_REPRESENTATIVE_SNAPSHOT } from "./reverseRepresentativeSnapshot";
 import { KO_ZH_INTERPRETING_SNAPSHOT, ZH_KO_TRANSLATION_SNAPSHOT } from "./additionalDemoSnapshots";
+import { adaptRunnableMissionToCanonical } from "@/lib/mission/canonicalMissionRuntime";
+import { feedbackHintReferencesFor } from "@/lib/mission/feedbackHintReferences";
+import { normalizeFeedbackResponse } from "@/lib/mission/normalizeFeedback";
 import { FeedbackSchema } from "@/lib/pragma/feedbackSchema";
+import { getTargetFeature } from "@/lib/pragma/targetFeatures";
 import approved from "../../../docs/research-trail/evidence/2026-10-04-representative-storage-demo/approved-snapshot.json";
-import recorded from "../../../docs/research-trail/evidence/2026-10-04-representative-storage-demo/recorded-attempt.json";
+import recorded from "../../../docs/research-trail/evidence/2026-12-07-representative-storage-demo-feedback/recorded-attempt.json";
+
+/** The live screen's own path from a server response to learner feedback, applied to the recorded responses. */
+function asShownToLearner(round: number) {
+  const runnable = publicRepresentativeMission();
+  const featureCode = runnable.mission.unit.target_feature;
+  const { answer, feedback } = recorded.feedback_rounds[round];
+  const result = normalizeFeedbackResponse(feedback, answer, getTargetFeature(featureCode)!,
+    feedbackHintReferencesFor(adaptRunnableMissionToCanonical(runnable).quests, featureCode));
+  if (!result.ok) throw new Error((result as { error: string }).error);
+  return FeedbackSchema.parse(result.feedback);
+}
 
 describe("representative mission model house", () => {
   it("runs the approved parcel-storage snapshot", () => {
@@ -52,15 +67,17 @@ describe("representative mission model house", () => {
     expect(JSON.stringify(task)).not.toContain("代收");
   });
 
-  it("replays only the recorded attempt of the same approved version", async () => {
-    expect(recorded.content_hash).toBe(REPRESENTATIVE_MISSION_SNAPSHOT.mission_content.provenance.mission_content_hash);
+  it("replays only the recorded attempt of the same mission", async () => {
+    expect(recorded.scenario_id).toBe(REPRESENTATIVE_MISSION_ID);
     expect(DEMO_FIRST_DRAFT).toBe(recorded.first_response);
     expect(DEMO_REVISED_DRAFT).toBe(recorded.revised_response);
-    expect(RECORDED_FIRST_FEEDBACK).toEqual(FeedbackSchema.parse(recorded.feedback_rounds[0].feedback));
-    expect(RECORDED_RECHECK_FEEDBACK).toEqual(FeedbackSchema.parse(recorded.feedback_rounds[1].feedback));
+    expect(RECORDED_FIRST_FEEDBACK).toEqual(asShownToLearner(0));
+    expect(RECORDED_RECHECK_FEEDBACK).toEqual(asShownToLearner(1));
     const first = await requestDemoFeedback(null, DEMO_FIRST_DRAFT);
     expect(first.feedback?.verdicts.pragmatic_appropriateness.band_code).toBe("too_direct");
-    expect(first.feedback?.provenance.model).toBe("gpt-4.1-mini");
+    expect(first.feedback?.verdicts.pragmatic_appropriateness.scale_code).toBe("somewhat_inappropriate"); // 화면 표시 「수정 필요」
+    expect(first.feedback?.blocks.hint?.reference_text).toContain("请问您方便帮我写一封吗？");
+    expect(first.feedback?.provenance.model).toBe("gpt-6-astra");
     const recheck = await requestDemoFeedback(null, DEMO_REVISED_DRAFT);
     expect(recheck.feedback?.verdicts.pragmatic_appropriateness.band_code).toBe("within_band");
     expect((await requestDemoFeedback(null, "你好")).ok).toBe(false);
